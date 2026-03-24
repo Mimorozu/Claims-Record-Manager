@@ -4,6 +4,7 @@ import claims from '../data/claims';
 import './ClaimDetail.css';
 
 function ClaimDetailPage() {
+  
   const { id } = useParams();
   const navigate = useNavigate();
 

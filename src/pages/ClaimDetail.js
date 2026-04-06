@@ -1,12 +1,13 @@
 import { useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import claims from '../data/claims';
+import { useClaims } from '../context/ClaimsContext';
 import './ClaimDetail.css';
 
 function ClaimDetailPage() {
   
   const { id } = useParams();
   const navigate = useNavigate();
+   const { claims } = useClaims();
 
   // find the claim that matches the URL id
   const claim = claims.find(c => c.id === parseInt(id));

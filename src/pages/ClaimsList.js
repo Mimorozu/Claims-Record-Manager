@@ -1,11 +1,12 @@
 import { useState } from 'react'; // import usestate
 import { useNavigate } from 'react-router-dom'; // codified page nav
-import claims from '../data/claims'; //imports fake data as an object called 'claims'
 import './ClaimsList.css'; 
+import { useClaims } from '../context/ClaimsContext';
 
 function ClaimsList() {
   // function to send user to another page 
   const navigate = useNavigate();
+  const { claims } = useClaims();
 
   //objects to store 'search' and 'status Filter'
   const [search, setSearch] = useState('');

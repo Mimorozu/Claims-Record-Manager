@@ -1,9 +1,10 @@
 import { useNavigate } from 'react-router-dom';
-import claims from '../data/claims'; // object containing data from /data/claims
+import { useClaims } from '../context/ClaimsContext';
 import './Dashboard.css';
 
 function DashboardPage() {
   const navigate = useNavigate(); // can send user to another page
+  const {claims} = useClaims();
 
   // calculate stats from the claims data
   const totalClaims = claims.length; // total number of claims

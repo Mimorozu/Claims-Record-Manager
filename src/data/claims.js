@@ -13,8 +13,8 @@ const claims = [
     worktopFabricator: 'Premier Installations Ltd',
     worktopFabricatorContact: 'Dave Barlow',
 
-    worktopWholesalerName: 'Brachot',
-    worktopsWholesalerContact: 'Suey Ranaweera',
+    worktopWholesalerName: 'Bloom Stone',
+    worktopsWholesalerContact: 'Jason Anderson',
 
     issue: 'Chipping along edge after installation',
     status: 'open',
@@ -35,8 +35,8 @@ const claims = [
     worktopFabricator: 'Kitchen Fitters Co',
     worktopFabricatorContact: 'Mark Hughes',
 
-    worktopWholesalerName: 'Brachot',
-    worktopsWholesalerContact: 'Suey Ranaweera',
+    worktopWholesalerName: 'Ceasar Stone',
+    worktopsWholesalerContact: 'Ronnie Coleman',
 
     issue: 'Colour inconsistency across slabs',
     status: 'in-review',
@@ -57,7 +57,7 @@ const claims = [
     worktopFabricator: 'Davies & Sons Kitchens',
     worktopFabricatorContact: 'Pete Davies',
 
-    worktopWholesalerName: 'Go For Granite',
+    worktopWholesalerName: 'Dekton',
     worktopsWholesalerContact: 'Richard',
 
     issue: 'Swelling near sink due to water damage',
@@ -79,8 +79,8 @@ const claims = [
     worktopFabricator: 'Premier Installations Ltd',
     worktopFabricatorContact: 'Dave Barlow',
 
-    worktopWholesalerName: 'Brachot',
-    worktopsWholesalerContact: 'Suey Ranaweera',
+    worktopWholesalerName: 'Ceasar Stone',
+    worktopsWholesalerContact: 'Brad Pitt',
 
     issue: 'Crack appeared within 2 weeks of fitting',
     status: 'open',
@@ -101,8 +101,8 @@ const claims = [
     worktopFabricator: 'Wright Interiors',
     worktopFabricatorContact: 'Tom Wright',
 
-    worktopWholesalerName: 'Go For Granite',
-    worktopsWholesalerContact: 'Richard',
+    worktopWholesalerName: 'Bloom Stone',
+    worktopsWholesalerContact: 'Jerry Springer',
 
     issue: 'Warping after 3 months',
     status: 'in-review',

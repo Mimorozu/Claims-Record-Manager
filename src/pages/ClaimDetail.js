@@ -2,12 +2,14 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useClaims } from '../context/ClaimsContext';
 import './ClaimDetail.css';
+import { useState } from 'react';
 
 function ClaimDetailPage() {
 
   const { id } = useParams();
   const navigate = useNavigate();
-  const { claims } = useClaims();
+  const { claims, addNote } = useClaims();
+  const [noteText, setNoteText] = useState('');
 
   // find the claim that matches the URL id
   const claim = claims.find(c => c.id === parseInt(id));
@@ -22,9 +24,18 @@ function ClaimDetailPage() {
     );
   }
 
+  function handleAddNote() {
+    // don't submit if empty
+    if (!noteText.trim()) return;
+
+    addNote(claim.id, noteText);
+
+    // clear the input after submitting
+    setNoteText('');
+  }
+
   return (
     <div className="claim-detail">
-
       <div className="detail-toolbar">
         <button className="back-btn" onClick={() => navigate('/claims')}>
           ← Back to claims
@@ -42,12 +53,8 @@ function ClaimDetailPage() {
             </button>
           </div>
         </div>
-
-
       </div>
-
       <div className="detail-grid">
-
         <div className="detail-card">
           <h3>Claim Information</h3>
           <div className="detail-rows">
@@ -73,7 +80,6 @@ function ClaimDetailPage() {
             </div>
           </div>
         </div>
-
         <div className="detail-card">
           <h3>Customer Details</h3>
           <div className="detail-rows">
@@ -123,8 +129,47 @@ function ClaimDetailPage() {
             </div>
           </div>
         </div>
-
       </div>
+      <div className="notes-section">
+  <h3>Activity Log</h3>
+
+  <div className="notes-list">
+    {claim.notes && claim.notes.length === 0 ? (
+      <p className="no-notes">No notes yet.</p>
+    ) : (
+      claim.notes && claim.notes.map(note => (
+        <div key={note.id} className="note-item">
+          <div className="note-header">
+            <span className="note-author">{note.author}</span>
+            <span className="note-timestamp">
+              {new Date(note.timestamp).toLocaleString('en-GB', {
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+              })}
+            </span>
+          </div>
+          <p className="note-text">{note.text}</p>
+        </div>
+      ))
+    )}
+  </div>
+
+  <div className="note-input">
+    <textarea
+      value={noteText}
+      onChange={(e) => setNoteText(e.target.value)}
+      placeholder="Add a note..."
+      rows={3}
+    />
+    <button className="add-note-btn" onClick={handleAddNote}>
+      Add Note
+    </button>
+  </div>
+
+</div>
     </div>
   );
 }

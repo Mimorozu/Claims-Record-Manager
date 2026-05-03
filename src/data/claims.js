@@ -22,6 +22,13 @@ const claims = [
     dateCreated: '2026-03-01',
     dateUpdated: '2026-03-10',
     value: 850,
+
+    notes: [{
+      id: 1,
+      author: "demo user",
+      timestamp: '2026-03-02T10:30:00',
+      text: " Customer called to report colour variation"
+    }]
   },
   {
     id: 2,
@@ -44,6 +51,13 @@ const claims = [
     dateCreated: '2026-03-05',
     dateUpdated: '2026-03-12',
     value: 1200,
+
+    notes: [{
+      id: 1,
+      author: "demo user",
+      timestamp: '2026-03-02T10:30:00',
+      text: " Customer called to report crack"
+    }]
   },
   {
     id: 3,
@@ -66,6 +80,13 @@ const claims = [
     dateCreated: '2026-02-20',
     dateUpdated: '2026-03-08',
     value: 320,
+
+    notes: [{
+      id: 1,
+      author: "demo user",
+      timestamp: '2026-03-02T10:30:00',
+      text: " Customer called to report issue"
+    }]
   },
   {
     id: 4,
@@ -88,6 +109,13 @@ const claims = [
     dateCreated: '2026-03-14',
     dateUpdated: '2026-03-14',
     value: 1800,
+
+    notes: [{
+      id: 1,
+      author: "demo user",
+      timestamp: '2026-03-02T10:30:00',
+      text: " Customer called to report issue"
+    }]
   },
   {
     id: 5,
@@ -110,6 +138,13 @@ const claims = [
     dateCreated: '2026-03-10',
     dateUpdated: '2026-03-15',
     value: 950,
+
+    notes: [{
+      id: 1,
+      author: "demo user",
+      timestamp: '2026-03-02T10:30:00',
+      text: " Customer called to report issue"
+    }]
   },
 ];
 

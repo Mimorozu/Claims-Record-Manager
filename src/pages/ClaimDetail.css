@@ -156,3 +156,19 @@
   background: #f0fdf4;
   color: #16a34a;
 }
+
+.edit-btn {
+  padding: 8px 16px;
+  background: var(--color-brand);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.edit-btn:hover {
+  background: var(--color-accent);
+}

@@ -27,7 +27,7 @@ function LoginPage() {
   }
 
   return (
-    <div className="login-background">
+    <div className="login-background" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/loginBackground.jpg)` }}>
       <div className="login-wrapper">
         <div className="login-tile">
           <div className="login-tile-header">

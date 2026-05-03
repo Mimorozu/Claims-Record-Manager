@@ -1,31 +1,56 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom'; //use params lets us read ':id' from the URL
 import { useClaims } from '../context/ClaimsContext';
 import './NewClaimPage.css';
 
 function NewClaimPage() {
 
     const navigate = useNavigate(); // navigate pages with code
-    const { claims, addClaim } = useClaims();
+    const { claims, addClaim, updateClaim } = useClaims();
+
+    // checks to switch from 'create new claim' to 'edit exisitng claim'
+    const { id } = useParams() // reads the URL and return parameters  --> '/claims/3/edit' will return '3'
+    const isEditMode = Boolean(id) // returns true if URL had parameters 
+
+    // ternary operator -- if we're in edit mode, search through the claims array for the one whose id matches the URL parameter. 
+    // If we're not in edit mode, just set it to null
+    const existingClaim = isEditMode
+        ? claims.find(c => c.id === parseInt(id))
+        : null;
 
     //a form state. One object to hold all field values. keeps it tidy instead of using loads of different variables
-    const [form, setForm] = useState({
-        customerName: '',
-        customerAddress: '',
-        customerEmail: '',
-        customerPhone: '',
-
-        worktopFabricator: '',
-        worktopFabricatorContact: '',
-
-        worktopWholesalerName: '',
-        worktopsWholesalerContact: '',
-
-        issue: '',
-        status: 'open',
-        priority: 'medium',
-        value: '',
-    });
+    // use ternary opertors to detect if we're in edit mode or new claim creation mode
+    const [form, setForm] = useState(
+        isEditMode && existingClaim // if were in edit mode and exisiting claim has a value (not null) fire up exisiting claim
+            ? {
+                customerName: existingClaim.customerName,
+                customerAddress: existingClaim.customerAddress,
+                customerEmail: existingClaim.customerEmail,
+                customerPhone: existingClaim.customerPhone,
+                worktopFabricator: existingClaim.worktopFabricator,
+                worktopFabricatorContact: existingClaim.worktopFabricatorContact,
+                worktopWholesalerName: existingClaim.worktopWholesalerName,
+                worktopsWholesalerContact: existingClaim.worktopsWholesalerContact,
+                issue: existingClaim.issue,
+                status: existingClaim.status,
+                priority: existingClaim.priority,
+                value: existingClaim.value,
+            }
+            : {
+                customerName: '',
+                customerAddress: '',
+                customerEmail: '',
+                customerPhone: '',
+                worktopFabricator: '',
+                worktopFabricatorContact: '',
+                worktopWholesalerName: '',
+                worktopsWholesalerContact: '',
+                issue: '',
+                status: 'open',
+                priority: 'medium',
+                value: '',
+            }
+    );
 
     //object to hold validation errors
     const [errors, setErrors] = useState({});
@@ -61,28 +86,33 @@ function NewClaimPage() {
             return;
         }
 
+        if (isEditMode) {
+            // build the updated claim
+            const updatedClaim = {
+                ...existingClaim,        // keep id, reference, dateCreated
+                ...form,                 // overwrite with new form values
+                value: parseFloat(form.value),
+                dateUpdated: new Date().toISOString().split('T')[0],
+            };
 
-        // generate a new unique id and reference number to apply later
-        const newId = claims.length + 1;
-        const newReference = `CLM-00${newId}`;
-        const today = new Date().toISOString().split('T')[0];
+            updateClaim(updatedClaim);
+            navigate(`/claims/${id}`); // go back to detail page
 
-        // build the new claim object
-        const newClaim = {
-            id: newId,
-            reference: newReference,
-            ...form,
-            value: parseFloat(form.value),
-            dateCreated: today,
-            dateUpdated: today,
-        };
+        } else {
+            // build the new claim
+            const newId = claims.length + 1;
+            const newClaim = {
+                id: newId,
+                reference: `CLM-00${newId}`,
+                ...form,
+                value: parseFloat(form.value),
+                dateCreated: new Date().toISOString().split('T')[0],
+                dateUpdated: new Date().toISOString().split('T')[0],
+            };
 
-        // add to context
-        addClaim(newClaim);
-
-        // redirect to claims list
-        navigate('/claims');
-
+            addClaim(newClaim);
+            navigate('/claims');
+        }
     }
 
     return (
@@ -238,16 +268,18 @@ function NewClaimPage() {
             </div>
 
             <div className="form-actions">
-                <button className="cancel-btn" onClick={() => navigate('/claims')}>
+                <button
+                    className="cancel-btn"
+                    onClick={() => navigate(isEditMode ? `/claims/${id}` : '/claims')}
+                >
                     Cancel
                 </button>
                 <button className="submit-btn" onClick={handleSubmit}>
-                    Create Claim
+                    {isEditMode ? 'Save Changes' : 'Create Claim'}
                 </button>
             </div>
 
         </div>
     );
 }
-
 export default NewClaimPage;

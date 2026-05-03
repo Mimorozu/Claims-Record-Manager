@@ -1,13 +1,13 @@
-import { useState } from 'react';
+
 import { useParams, useNavigate } from 'react-router-dom';
 import { useClaims } from '../context/ClaimsContext';
 import './ClaimDetail.css';
 
 function ClaimDetailPage() {
-  
+
   const { id } = useParams();
   const navigate = useNavigate();
-   const { claims } = useClaims();
+  const { claims } = useClaims();
 
   // find the claim that matches the URL id
   const claim = claims.find(c => c.id === parseInt(id));
@@ -30,9 +30,20 @@ function ClaimDetailPage() {
           ← Back to claims
         </button>
         <div className="detail-actions">
-          <span className={`badge ${claim.status}`}>{claim.status}</span>
-          <span className={`priority ${claim.priority}`}>{claim.priority}</span>
+
+          <div className="detail-actions">
+            <span className={`badge ${claim.status}`}>{claim.status}</span>
+            <span className={`priority ${claim.priority}`}>{claim.priority}</span>
+            <button
+              className="edit-btn"
+              onClick={() => navigate(`/claims/${claim.id}/edit`)}
+            >
+              Edit Claim
+            </button>
+          </div>
         </div>
+
+
       </div>
 
       <div className="detail-grid">

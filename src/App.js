@@ -19,6 +19,7 @@ function App() {
           <Route path="/claims" element={<Layout><ClaimsListPage /></Layout>} />
           <Route path="/claims/new" element={<Layout><NewClaimPage /></Layout>} />
           <Route path="/claims/:id" element={<Layout><ClaimDetailPage /></Layout>} />
+          <Route path="/claims/:id/edit" element={<Layout><NewClaimPage /></Layout>} />
         </Routes>
       </BrowserRouter>
     </ClaimsProvider>

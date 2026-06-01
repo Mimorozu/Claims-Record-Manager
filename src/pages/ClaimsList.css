@@ -156,3 +156,33 @@
   color: #16a34a;
 }
 
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .claims-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    flex: 1 1 100%;
+  }
+
+  .status-select {
+    flex: 1;
+  }
+
+  .claims-table-wrapper {
+    overflow-x: auto;
+  }
+
+  .table-header,
+  .table-row {
+    min-width: 660px;
+  }
+}
+
+@media (max-width: 480px) {
+  .new-claim-btn {
+    width: 100%;
+  }
+}
+

@@ -1,14 +1,20 @@
-import { useNavigate, useLocation } from 'react-router-dom'; // useNavigate lets us send user to a different page Uselocation tells us the current URL
+import { useState } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 import './Layout.css';
 
 //defines the layout component with a prop. prop represent whateve gets placed between <layout> in App.js
 function Layout({ children }) {
 
-    const navigate = useNavigate(); // a function to send user where we want 
-    const location = useLocation(); // an object to catch the current URL
+    const navigate = useNavigate();
+    const location = useLocation();
+    const [sidebarOpen, setSidebarOpen] = useState(false);
 
-    // get the logged in user from localStorage
     const user = JSON.parse(localStorage.getItem('currentUser'));
+
+    function navTo(path) {
+        navigate(path);
+        setSidebarOpen(false);
+    }
 
     // funtion to handle the logout
     function handleLogout() {
@@ -23,9 +29,11 @@ function Layout({ children }) {
 
 
     return (
-        <div className="app-shell"> {/* outermost wrapper */}
+        <div className="app-shell">
 
-            <aside className="sidebar"> {/* side bar */}
+            <div className={`sidebar-overlay ${sidebarOpen ? 'open' : ''}`} onClick={() => setSidebarOpen(false)} />
+
+            <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
                 <div className="sidebar-brand">
                     <h1>Worktop Claims</h1>
                     <p>Management System</p>
@@ -34,22 +42,22 @@ function Layout({ children }) {
                 {/* nav within the side bar */}
                 <nav className="sidebar-nav">
                     <button
-                        className={isActive('/dashboard') ? 'nav-item active' : 'nav-item'} // checks the URL to toggle css classes
-                        onClick={() => navigate('/dashboard')} // arrow function to stop the function running on load.. needs a click
+                        className={isActive('/dashboard') ? 'nav-item active' : 'nav-item'}
+                        onClick={() => navTo('/dashboard')}
                     >
                         Dashboard
                     </button>
 
                     <button
-                        className={isActive('/claims') ? 'nav-item active' : 'nav-item'} // checks the URL to toggle css classes
-                        onClick={() => navigate('/claims')} // arrow function to stop the function running on load.. needs a click
+                        className={isActive('/claims') ? 'nav-item active' : 'nav-item'}
+                        onClick={() => navTo('/claims')}
                     >
                         Claims
                     </button>
 
                     <button
-                        className={isActive('/claims/new') ? 'nav-item active' : 'nav-item'} // checks the URL to toggle css classes
-                        onClick={() => navigate('/claims/new')} // arrow function to stop the function running on load.. needs a click
+                        className={isActive('/claims/new') ? 'nav-item active' : 'nav-item'}
+                        onClick={() => navTo('/claims/new')}
                     >
                         New Claim
                     </button>
@@ -75,10 +83,13 @@ function Layout({ children }) {
 
             <div className="main-area">
                 <header className="top-header">
+                    <button className="hamburger-btn" onClick={() => setSidebarOpen(true)} aria-label="Open menu">
+                        <span /><span /><span />
+                    </button>
                     <h2 className="page-title">
-                        {location.pathname === '/dashboard' && 'Dashboard'} {/* if a === b then render c */}
-                        {location.pathname === '/claims' && 'Claims'} {/* if a === b then render c */}
-                        {location.pathname === '/claims/new' && 'New Claim'} {/* if a === b then render c */}
+                        {location.pathname === '/dashboard' && 'Dashboard'}
+                        {location.pathname === '/claims' && 'Claims'}
+                        {location.pathname === '/claims/new' && 'New Claim'}
                     </h2>
                 </header>
 

@@ -296,3 +296,44 @@
 .add-note-btn:hover {
   background: var(--color-accent);
 }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-toolbar {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .detail-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .detail-row {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .detail-value {
+    text-align: left;
+  }
+
+  .detail-label {
+    min-width: unset;
+  }
+
+  .note-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .add-note-btn {
+    align-self: stretch;
+    text-align: center;
+  }
+}

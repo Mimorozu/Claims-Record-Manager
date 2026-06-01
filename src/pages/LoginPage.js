@@ -26,6 +26,12 @@ function LoginPage() {
 
   }
 
+  function handleLoginGuest(){
+    setEmail('demo@worktops.com')
+    setPassword('demo1234')
+    handleLogin()
+  }
+
   return (
     <div className="login-background" style={{ backgroundImage: `url(${process.env.PUBLIC_URL}/loginBackground.jpg)` }}>
       <div className="login-wrapper">
@@ -50,10 +56,15 @@ function LoginPage() {
               placeholder="Password"
             />
           </div>
-          <button className="login-btn" onClick={handleLogin}>
-            Sign in
-          </button>
-          <p className="login-hint"> Demo: demo@worktops.com / demo1234</p>
+          <div className="login-btn-group">
+            <button className="login-btn" onClick={handleLogin}>
+              Sign in
+            </button>
+            <div className="login-divider"><span>or</span></div>
+            <button className="login-guest-btn" onClick={handleLoginGuest}>
+              Continue as Guest
+            </button>
+          </div>
         </div>
 
       </div>

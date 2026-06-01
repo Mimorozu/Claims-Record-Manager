@@ -1,7 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap');
 
 /* ── Reset & base ─────────────────────────────────────────────── */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -14,30 +16,30 @@
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  /* subtle dark vignette so the tile pops */
-  box-shadow: inset 0 0 0 100vw rgba(0, 0, 0, 0.35);
+  background-color: #0f0f0f;
+  box-shadow: inset 0 0 0 100vw rgba(0, 0, 0, 0.4);
 }
 
-/* ── Frosted wrapper ───────────────────────────────────────────── */
+/* ── Frosted card ──────────────────────────────────────────────── */
 .login-wrapper {
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(28px) saturate(140%);
-  -webkit-backdrop-filter: blur(28px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 24px;
-  padding: 3.5rem 3rem;
-  width: 420px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 28px;
+  padding: 3.5rem 3rem 3rem;
+  width: 440px;
   max-width: 95vw;
   box-shadow:
-    0 8px 40px rgba(0, 0, 0, 0.35),
-    0 1px 0 rgba(255, 255, 255, 0.25) inset;
+    0 12px 48px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.2) inset;
   animation: tileIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes tileIn {
   from {
     opacity: 0;
-    transform: translateY(22px) scale(0.97);
+    transform: translateY(24px) scale(0.97);
   }
   to {
     opacity: 1;
@@ -55,30 +57,26 @@
 
 /* ── Header ────────────────────────────────────────────────────── */
 .login-tile-header {
-  margin-bottom: 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 4px;
+  margin-bottom: 2.2rem;
 }
 
 .login-tile-header h2 {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 600;
-  font-size: 2.1rem;
+  font-size: 2.2rem;
   letter-spacing: -0.02em;
   color: #ffffff;
-  margin: 0;
+  margin: 0 0 4px;
   line-height: 1.1;
 }
 
 .login-tile-header span {
   font-family: 'DM Sans', sans-serif;
   font-weight: 300;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
+  font-size: 0.82rem;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.45);
 }
 
 /* ── Error banner ──────────────────────────────────────────────── */
@@ -86,16 +84,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(220, 38, 38, 0.2);
-  border: 1px solid rgba(220, 38, 38, 0.5);
+  background: rgba(220, 38, 38, 0.18);
+  border: 1px solid rgba(220, 38, 38, 0.45);
   border-radius: 10px;
-  padding: 0.75rem 1rem;
-  margin-top: 1rem;
-  width: 100%;
+  padding: 0.7rem 1rem;
+  margin-top: 1.1rem;
   color: #fca5a5;
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 400;
+  font-size: 0.84rem;
   animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
@@ -106,17 +102,17 @@
 }
 
 @keyframes shake {
-  10%, 90%  { transform: translateX(-2px); }
-  20%, 80%  { transform: translateX(3px); }
+  10%, 90% { transform: translateX(-2px); }
+  20%, 80% { transform: translateX(3px); }
   30%, 50%, 70% { transform: translateX(-4px); }
-  40%, 60%  { transform: translateX(4px); }
+  40%, 60% { transform: translateX(4px); }
 }
 
 /* ── Input group ───────────────────────────────────────────────── */
 .login-tile-fields {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   margin-bottom: 1.6rem;
 }
 
@@ -126,8 +122,8 @@
   font-weight: 300;
   width: 100%;
   padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.09);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   color: #ffffff;
   outline: none;
@@ -138,83 +134,147 @@
 }
 
 .login-tile-fields input::placeholder {
-  color: rgba(255, 255, 255, 0.38);
+  color: rgba(255, 255, 255, 0.32);
   font-weight: 300;
 }
 
 .login-tile-fields input:focus {
-  border-color: rgba(248, 91, 0, 0.7);
-  background: rgba(255, 255, 255, 0.13);
-  box-shadow: 0 0 0 3px rgba(248, 91, 0, 0.15);
+  border-color: rgba(248, 91, 0, 0.65);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(248, 91, 0, 0.13);
 }
 
-/* ── Sign-in button ────────────────────────────────────────────── */
-.login-btn {
+/* ── Button group ──────────────────────────────────────────────── */
+.login-btn-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Divider ───────────────────────────────────────────────────── */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 2px 0;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.login-divider span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+/* ── Shared button base ────────────────────────────────────────── */
+.login-btn,
+.login-guest-btn {
   width: 100%;
   padding: 14px;
-  background: linear-gradient(135deg, #f85b00 0%, #d94500 100%);
-  color: #ffffff;
   border: none;
   border-radius: 12px;
   font-family: 'DM Sans', sans-serif;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
   cursor: pointer;
   position: relative;
   overflow: hidden;
   transition:
     transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.18s ease;
-  box-shadow: 0 4px 18px rgba(248, 91, 0, 0.35);
+    box-shadow 0.18s ease,
+    background 0.2s ease;
 }
 
-/* sheen sweep on hover */
-.login-btn::after {
+/* Sheen sweep ─────────────────────────────────────────────────── */
+.login-btn::after,
+.login-guest-btn::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     105deg,
     transparent 30%,
-    rgba(255, 255, 255, 0.18) 50%,
+    rgba(255, 255, 255, 0.14) 50%,
     transparent 70%
   );
   transform: translateX(-100%);
   transition: transform 0.45s ease;
 }
 
-.login-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(248, 91, 0, 0.45);
-}
-
-.login-btn:hover::after {
+.login-btn:hover::after,
+.login-guest-btn:hover::after {
   transform: translateX(100%);
 }
 
+/* ── Sign-in button (primary — orange) ─────────────────────────── */
+.login-btn {
+  background: linear-gradient(135deg, #f85b00 0%, #d94500 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(248, 91, 0, 0.32);
+}
+
+.login-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(248, 91, 0, 0.42);
+}
+
 .login-btn:active {
-  transform: translateY(0px);
-  box-shadow: 0 3px 12px rgba(248, 91, 0, 0.3);
+  transform: translateY(0);
+  box-shadow: 0 3px 12px rgba(248, 91, 0, 0.28);
+}
+
+/* ── Guest button (secondary — ghost) ──────────────────────────── */
+.login-guest-btn {
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+
+.login-guest-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.login-guest-btn:active {
+  transform: translateY(0);
+  background: rgba(255, 255, 255, 0.07);
 }
 
 /* ── Hint text ─────────────────────────────────────────────────── */
 .login-hint {
   font-family: 'DM Sans', sans-serif;
-  font-size: 1rem;
+  font-size: 0.82rem;
   font-weight: 300;
-  color: rgb(255, 255, 255);
+  color: rgba(255, 255, 255, 0.4);
   text-align: center;
-  margin: 1.1rem 0 0;
+  margin: 1.2rem 0 0;
   letter-spacing: 0.02em;
 }
 
-/* ── Divider (optional utility class) ─────────────────────────── */
-.login-divider {
-  border: none;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  margin: 1.5rem 0;
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .login-wrapper {
+    padding: 2.5rem 1.5rem 2rem;
+    border-radius: 20px;
+  }
+
+  .login-tile-header h2 {
+    font-size: 1.8rem;
+  }
 }
-
-

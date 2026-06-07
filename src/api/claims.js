@@ -1,48 +1,62 @@
-const API_BASE = 'http://localhost/worktop-claims-api'; // stores out PHP API in a variable to use later
+const API_BASE = 'https://claims-record-manager-api-production.up.railway.app/api'; // stores our Express API in a variable to use later
 
-// get all claims
-export async function fetchClaims() {
-  const response = await fetch(`${API_BASE}/getClaims.php`);
-  if (!response.ok) throw new Error('Failed to fetch claims');
-  return response.json();
+
+// Helper to get the auth token from localStorage
+const getToken = () => localStorage.getItem('token')
+
+const authHeaders = () => ({
+  'Content-Type': 'application/json',
+  'Authorization': `Bearer ${getToken()}`
+})
+
+export const fetchClaims = async () => {
+  const res = await fetch(`${API_BASE}/claims`, {
+    headers: authHeaders()
+  })
+  return res.json()
 }
 
-// get one claim by id
-export async function fetchClaim(id) {
-  const response = await fetch(`${API_BASE}/getClaim.php?id=${id}`);
-  if (!response.ok) throw new Error('Failed to fetch claim');
-  return response.json();
+export const fetchClaim = async (id) => {
+  const res = await fetch(`${API_BASE}/claims/${id}`, {
+    headers: authHeaders()
+  })
+  return res.json()
 }
 
-// create a new claim
-export async function createClaim(claimData) {
-  const response = await fetch(`${API_BASE}/createClaim.php`, {
+export const createClaim = async (claimData) => {
+  const res = await fetch(`${API_BASE}/claims`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: authHeaders(),
     body: JSON.stringify(claimData)
-  });
-  if (!response.ok) throw new Error('Failed to create claim');
-  return response.json();
+  })
+  return res.json()
 }
 
-// update an existing claim
-export async function updateClaim(claimData) {
-  const response = await fetch(`${API_BASE}/updateClaim.php`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+export const updateClaim = async (claimData) => {
+  const res = await fetch(`${API_BASE}/claims/${claimData.id}`, {
+    method: 'PUT',
+    headers: authHeaders(),
     body: JSON.stringify(claimData)
-  });
-  if (!response.ok) throw new Error('Failed to update claim');
-  return response.json();
+  })
+  return res.json()
 }
 
-// add a note to a claim
-export async function addNote(claimId, text, author) {
-  const response = await fetch(`${API_BASE}/addNote.php`, {
+export const login = async (email, password) => {
+  const res = await fetch(`${API_BASE}/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ claimId, text, author })
-  });
-  if (!response.ok) throw new Error('Failed to add note');
-  return response.json();
+    body: JSON.stringify({ email, password })
+  })
+  const data = await res.json()
+  if (data.token) localStorage.setItem('token', data.token)
+  return data
+}
+
+export const register = async (email, password) => {
+  const res = await fetch(`${API_BASE}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password })
+  })
+  return res.json()
 }

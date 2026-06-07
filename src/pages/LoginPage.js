@@ -13,9 +13,9 @@ function LoginPage() {
   const navigate = useNavigate() // function created to send send user where you want like clicking a link ex. navigate('/dashboard')
 
   //if-else statement function to handle the login
-  function handleLogin() {
+  function attemptLogin(loginEmail, loginPassword) {
     const match = users.find( /* loops through users.js array */
-      (u) => u.email === email && u.password === password /* finds a user where email and password match */
+      (u) => u.email === loginEmail && u.password === loginPassword /* finds a user where email and password match */
     );
     if (match) {
       localStorage.setItem('currentUser', JSON.stringify(match)); // save the user to the browser in JSON + navigate to dashboard
@@ -26,10 +26,14 @@ function LoginPage() {
 
   }
 
+  function handleLogin() {
+    attemptLogin(email, password);
+  }
+
   function handleLoginGuest(){
     setEmail('demo@worktops.com')
     setPassword('demo1234')
-    handleLogin()
+    attemptLogin('demo@worktops.com', 'demo1234') // check credentials directly — state from setEmail/setPassword above won't be updated until next render
   }
 
   return (
